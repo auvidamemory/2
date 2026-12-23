@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wedding Of Sunjae &amp; Imsol</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #142336;
+      --navy-dark: #0b1420;
+      --wine: #4d1927;
+      --wine-dark: #330f19;
+      --ivory: #fbf7f0;
+      --gold: #e2c28d;
+      --gold-soft: rgba(226, 194, 141, 0.36);
+      --muted: #e2d8cc;
+      --ink-dark: #25191d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #070b12;
+      color: var(--ivory);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      display: flex;
+      justify-content: center;
+      padding-bottom: 72px;
+    }
+
+    .frame {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      background: var(--navy-dark);
+      position: relative;
+      overflow-x: hidden;
+      box-shadow: 0 0 46px rgba(0, 0, 0, 0.78);
+    }
+
+    .serif { font-family: "Cormorant Garamond", serif; }
+    .script { font-family: "Alex Brush", cursive; font-weight: 400; }
+    .muted { color: var(--muted); font-size: 13px; line-height: 1.55; }
+
+    /* Corak velvet & damask yang ditingkatkan */
+    .bg-navy-velvet {
+      background-color: var(--navy);
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(226,194,141,0.12) 0%, transparent 58%),
+        radial-gradient(circle at 18% 28%, rgba(255,255,255,0.05) 0%, transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(0,0,0,0.42) 0%, transparent 55%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 2px, rgba(0,0,0,0.06) 2px, rgba(0,0,0,0.06) 7px),
+        repeating-linear-gradient(45deg, rgba(226,194,141,0.025) 0px, rgba(226,194,141,0.025) 1px, transparent 1px, transparent 16px);
+    }
+    .bg-wine-damask {
+      background-color: var(--wine);
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(226,194,141,0.13) 0%, transparent 56%),
+        radial-gradient(circle at 50% 100%, rgba(11,20,32,0.45) 0%, transparent 60%),
+        repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,0.028) 0, rgba(255,255,255,0.028) 10px, transparent 10px, transparent 22px);
+    }
+
+    /* Stiker botani & kupu-kupu lebih detail */
+    .sticker {
+      position: absolute;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.96;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.38));
+    }
+    .sticker-tl { top: -8px; left: -10px; width: 132px; }
+    .sticker-tr { top: -8px; right: -10px; width: 132px; transform: scaleX(-1); }
+    .sticker-bl { bottom: -8px; left: -10px; width: 126px; transform: scaleY(-1); }
+    .sticker-br { bottom: -8px; right: -10px; width: 126px; transform: scale(-1, -1); }
+
+    .butterfly {
+      display: inline-block;
+      animation: flutter 3.6s ease-in-out infinite;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.35));
+    }
+    @keyframes flutter {
+      0%, 100% { transform: translateY(0) rotate(-7deg) scale(1); }
+      50% { transform: translateY(-7px) rotate(7deg) scale(1.06); }
+    }
+
+    /* Preloader */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: var(--navy-dark);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      letter-spacing: 8px;
+      transition: opacity 0.35s ease;
+    }
+    .preloader.hide { opacity: 0; pointer-events: none; }
+
+    /* Cover Amplop Interaktif ala video */
+    .cover {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: flex;
+      justify-content: center;
+      background: rgba(5, 9, 15, 0.88);
+      opacity: 1;
+      transition: opacity 0.85s ease, visibility 0.85s ease;
+    }
+    .cover.is-closing { opacity: 0; visibility: hidden; }
+    .cover.hide { display: none; }
+
+    .cover-box {
+      width: 100%;
+      max-width: 460px;
+      height: 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      color: var(--ivory);
+      padding: 58px 22px 44px;
+      background:
+        linear-gradient(to bottom, rgba(11, 20, 32, 0.72) 0%, rgba(11, 20, 32, 0.25) 45%, rgba(11, 20, 32, 0.92) 100%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 3px, rgba(0,0,0,0.14) 3px, rgba(0,0,0,0.14) 9px),
+        #10212b;
+      overflow: hidden;
+    }
+
+    .cover-header h1 {
+      font-size: 56px;
+      line-height: 1.02;
+      color: var(--gold);
+      margin-top: 6px;
+      text-shadow: 0 4px 18px rgba(0,0,0,0.5);
+    }
+
+    /* Amplop klik */
+    .envelope-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      margin: 12px auto;
+      cursor: pointer;
+      z-index: 4;
+      transition: transform 0.35s ease;
+    }
+    .envelope-wrap:hover { transform: scale(1.02); }
+    .envelope-card {
+      background: linear-gradient(180deg, #f8f3ea 0%, #ede3d3 100%);
+      border-radius: 10px;
+      padding: 36px 18px 26px;
+      position: relative;
+      box-shadow: 0 18px 34px rgba(0,0,0,0.55), inset 0 0 0 1px rgba(216,180,124,0.45);
+      border-top: 4px solid #e6dccb;
+    }
+    .envelope-flap {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 78px;
+      background: linear-gradient(180deg, #fffdf9 0%, #efe6d8 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 2px dashed rgba(156, 75, 92, 0.35);
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .envelope-wrap.opening .envelope-flap {
+      transform: rotateX(175deg);
+    }
+    .wax-seal {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #a83248 0%, #6d1828 72%, #470c17 100%);
+      border: 2px solid rgba(226, 194, 141, 0.65);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.45), inset 0 2px 4px rgba(255,255,255,0.25);
+      margin: 26px auto 12px;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-size: 18px;
+    }
+    .envelope-hint {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+      font-weight: 600;
+    }
+
+    .guest-box {
+      width: 100%;
+      background: rgba(251, 247, 240, 0.96);
+      color: var(--ink-dark);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      z-index: 4;
+    }
+    .guest-box small { display: block; color: #6f5d62; font-size: 11px; }
+    .guest-box strong { display: block; font-size: 17px; margin-top: 2px; color: var(--navy); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #e2c28d 0%, #b58c52 100%);
+      color: var(--navy-dark);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      letter-spacing: 0.4px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.32);
+      z-index: 4;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      box-shadow: none;
+    }
+
+    /* Section */
+    .frame section,
+    .frame header {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--gold-soft);
+      transition: opacity 0.6s ease;
+    }
+    .frame.is-switching section,
+    .frame.is-switching header { opacity: 0.72; }
+    section { padding: 50px 22px; }
+    .title {
+      text-align: center;
+      font-size: 48px;
+      color: var(--gold);
+      margin-bottom: 18px;
+      line-height: 1.08;
+    }
+
+    /* Efek animasi geser & reveal ala video */
+    .slide-left, .slide-right, .slide-up, .reveal-pop {
+      opacity: 0;
+      transition: transform 1.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.05s ease;
+      will-change: transform, opacity;
+    }
+    .slide-left { transform: translateX(-44px); }
+    .slide-right { transform: translateX(44px); }
+    .slide-up { transform: translateY(34px); }
+    .reveal-pop { transform: translateY(26px) scale(0.96); }
+    .slide-left.in, .slide-right.in, .slide-up.in, .reveal-pop.in {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* Hero & Amplop Renda / Doily */
+    .hero-img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 2px solid var(--gold);
+    }
+    .hero-info { text-align: center; padding: 28px 20px 10px; position: relative; z-index: 3; }
+    .hero-info h2 { font-size: 50px; color: var(--gold); line-height: 1.08; margin: 4px 0; }
+    .cd { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 18px 0; }
+    .cd div {
+      background: rgba(251, 247, 240, 0.08);
+      border: 1px solid var(--gold-soft);
+      border-radius: 12px;
+      padding: 10px 4px;
+    }
+    .cd b { display: block; font-size: 21px; color: var(--gold); }
+    .cd span { font-size: 11px; color: var(--muted); }
+
+    /* Kartu Ayat bergaya doily + amplop wine */
+    .doily-envelope {
+      margin: 18px 18px 0;
+      position: relative;
+      z-index: 3;
+    }
+    .doily-card {
+      background: var(--ivory);
+      color: var(--ink-dark);
+      border-radius: 170px 170px 22px 22px;
+      padding: 32px 22px 44px;
+      border: 4px dashed rgba(156, 75, 92, 0.35);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.38), inset 0 0 0 5px var(--gold-soft);
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.68;
+    }
+    .doily-card .ref {
+      margin-top: 10px;
+      font-weight: 600;
+      color: var(--wine);
+      letter-spacing: 0.6px;
+    }
+    .envelope-pocket {
+      margin: -26px auto 0;
+      width: 92%;
+      height: 64px;
+      background: linear-gradient(180deg, #5b1d2e 0%, #3a101c 100%);
+      border-radius: 0 0 14px 14px;
+      border: 1px solid var(--gold-soft);
+      position: relative;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.45);
+    }
+    .envelope-pocket::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 36px;
+      background: linear-gradient(180deg, #2a1c1f 0%, #110b0d 100%);
+      border-radius: 999px;
+    }
+
+    /* Strip 6 foto berjalan */
+    .strip { overflow: hidden; padding: 22px 20px 30px; position: relative; z-index: 3; }
+    .strip-track {
+      display: flex;
+      gap: 7px;
+      width: max-content;
+      animation: strip-right-loop 20s linear infinite;
+    }
+    .strip-track img {
+      width: 80px;
+      height: 86px;
+      object-fit: cover;
+      border-radius: 9px;
+      border: 1px solid var(--gold-soft);
+      flex: 0 0 80px;
+    }
+    @keyframes strip-right-loop {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+    .strip:hover .strip-track { animation-play-state: paused; }
+
+    /* Couple dengan bingkai oval renda */
+    .bismillah {
+      text-align: center;
+      font-size: 25px;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .greet { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 26px; }
+    .person { text-align: center; margin-bottom: 24px; position: relative; z-index: 3; }
+    .arch-frame {
+      width: 186px;
+      height: 238px;
+      margin: 0 auto 14px;
+      padding: 7px;
+      border-radius: 999px;
+      border: 3px dashed rgba(251, 247, 240, 0.72);
+      background: rgba(226,194,141,0.16);
+      box-shadow: 0 12px 26px rgba(0,0,0,0.42);
+    }
+    .arch-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      border-radius: 999px;
+      display: block;
+      border: 1px solid var(--gold);
+    }
+    .person h3 { font-size: 44px; color: var(--gold); line-height: 1.05; }
+    .amp { text-align: center; font-size: 44px; color: var(--gold); margin: -6px 0 14px; }
+
+    /* Event & Ilustrasi Gedung */
+    .event-split {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      margin: 14px 0 20px;
+    }
+    .event-split .big-date {
+      font-size: 48px;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+      padding: 0 12px;
+      border-left: 1px solid var(--gold-soft);
+      border-right: 1px solid var(--gold-soft);
+    }
+    .event-box {
+      background: rgba(251, 247, 240, 0.06);
+      border: 1px solid var(--gold-soft);
+      border-radius: 16px;
+      padding: 22px 18px;
+      text-align: center;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 3;
+    }
+    .event-box h3 { font-size: 38px; color: var(--gold); }
+    .event-day { font-size: 20px; font-weight: 600; color: var(--ivory); margin-top: 4px; }
+    .event-date { font-size: 14px; color: var(--gold); margin-top: 2px; }
+    .event-time { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    .dresscode {
+      text-align: center;
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(0,0,0,0.22);
+      border: 1px dashed var(--gold-soft);
+    }
+    .swatches { display: flex; justify-content: center; gap: 12px; margin-top: 10px; }
+    .swatches span {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--ivory);
+      display: block;
+    }
+
+    /* Love Story */
+    .story-card {
+      background: rgba(251, 247, 240, 0.06);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 3;
+    }
+    .story-card h4 { font-size: 26px; color: var(--gold); margin-bottom: 4px; }
+    .story-card p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+    /* Gallery 6 foto sesuai permintaan */
+    .gal {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      position: relative;
+      z-index: 3;
+    }
+    .gal img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--gold-soft);
+      display: block;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.32);
+    }
+    .gal img.full {
+      grid-column: span 2;
+      aspect-ratio: 16 / 10;
+    }
+
+    /* Wishes & Gift */
+    form { display: grid; gap: 10px; margin-bottom: 16px; position: relative; z-index: 3; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--gold-soft);
+      background: rgba(251, 247, 240, 0.96);
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .wishes { display: grid; gap: 8px; position: relative; z-index: 3; }
+    .wish {
+      background: rgba(251, 247, 240, 0.08);
+      border: 1px solid var(--gold-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+    .wish strong { color: var(--gold); margin-right: 6px; }
+
+    .gift {
+      margin-top: 24px;
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid var(--gold-soft);
+      border-radius: 16px;
+      padding: 24px 16px;
+      text-align: center;
+      position: relative;
+      z-index: 3;
+    }
+    .gift-detail {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, opacity 0.4s ease, margin-top 0.4s ease, padding-top 0.4s ease;
+    }
+    .gift-detail.open {
+      max-height: 300px;
+      opacity: 1;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--gold-soft);
+    }
+    .msg { font-size: 12px; color: var(--gold); margin-top: 8px; min-height: 16px; }
+
+    /* Footer */
+    .brand-footer {
+      background: var(--navy-dark);
+      padding: 36px 20px 30px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .closing-card {
+      margin: 0 auto 18px;
+      padding: 28px 20px;
+      border-radius: 150px 150px 20px 20px;
+      background: var(--wine);
+      border: 2px solid var(--gold);
+      max-width: 340px;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.4);
+    }
+    .closing-card h3 { font-size: 42px; color: var(--gold); margin-top: 10px; }
+
+    /* Nav & Music */
+    .nav {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      background: rgba(11, 20, 32, 0.96);
+      border-top: 1px solid var(--gold-soft);
+      backdrop-filter: blur(8px);
+    }
+    .nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 11px;
+      text-align: center;
+      padding: 12px 2px;
+    }
+    .nav a:hover { color: var(--gold); }
+    .music-btn {
+      position: fixed;
+      right: max(14px, calc(50% - 216px));
+      bottom: 58px;
+      z-index: 60;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      background: var(--wine);
+      color: var(--gold);
+      padding: 9px 14px;
+      font-size: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+    }
+  </style>
+</head>
+<body>
+  <div class="preloader" id="preloader">✦ ♥ ✦</div>
+  <audio id="bgMusic" src="shower.mp3" preload="metadata" loop></audio>
+
+  <!-- Reusable SVG botani & renda -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="floralCorner">
+        <path d="M0,0 Q42,10 68,54 Q30,48 0,0Z" fill="#2c5346" opacity="0.9"/>
+        <path d="M8,16 Q56,22 86,66 Q44,68 8,16Z" fill="#5e2a39" opacity="0.88"/>
+        <path d="M22,6 Q58,34 62,84 Q34,64 22,6Z" fill="#b78452" opacity="0.72"/>
+        <circle cx="42" cy="24" r="11" fill="#e8b4b8"/>
+        <circle cx="42" cy="24" r="4" fill="#d8b47c"/>
+        <circle cx="24" cy="44" r="9" fill="#d8b47c"/>
+        <circle cx="60" cy="42" r="8" fill="#f5e6e8"/>
+        <circle cx="34" cy="62" r="7" fill="#c97a82"/>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Cover Amplop ala Video -->
+  <div class="cover" id="cover">
+    <div class="cover-box">
+      <svg class="sticker sticker-tl" viewBox="0 0 120 120"><use href="#floralCorner"/></svg>
+      <svg class="sticker sticker-tr" viewBox="0 0 120 120"><use href="#floralCorner"/></svg>
+      <svg class="sticker sticker-bl" viewBox="0 0 120 120"><use href="#floralCorner"/></svg>
+      <svg class="sticker sticker-br" viewBox="0 0 120 120"><use href="#floralCorner"/></svg>
+
+      <div class="cover-header" style="position:relative; z-index:4;">
+        <p style="font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--gold);">We’re Getting Married</p>
+        <h1 class="script">Sunjae &amp; Imsol</h1>
+      </div>
+
+      <div class="envelope-wrap" id="envelopeBox" title="Klik amplop untuk membuka">
+        <div class="envelope-card">
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">♥</div>
+          <div class="envelope-hint">Click Envelope To Open</div>
+        </div>
+      </div>
+
+      <div style="width:100%; position:relative; z-index:4;">
+        <div class="guest-box">
+          <small>Kepada Yth. Bapak/Ibu/Saudara/i</small>
+          <strong id="guestName">Tamu Undangan</strong>
+        </div>
+        <button class="btn" id="openBtn" type="button">Buka Undangan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame">
+    <!-- HERO / COVER SECTION -->
+    <header id="sec-cover" class="bg-navy-velvet">
+      <svg class="sticker sticker-tl" viewBox="0 0 120 120"><use href="#floralCorner"/></svg>
+      <svg class="sticker sticker-tr" viewBox="0 0 120 120"><use href="#floralCorner"/></svg>
+
+      <img class="hero-img slide-up" src="foto-1.jpg" alt="Foto utama" />
+      <div class="hero-info slide-up">
+        <p class="muted" style="letter-spacing:2px; text-transform:uppercase; font-size:11px;">The Wedding Of</p>
+        <h2 class="script">Sunjae &amp; Imsol</h2>
+        <p class="muted" style="margin-top:4px;">Sabtu, 02 Februari 2027</p>
+        <p style="font-size:11px; letter-spacing:2.5px; margin-top:16px; color:var(--gold);">SAVE THE DATE</p>
+        <div class="cd">
+          <div><b id="dDays">00</b><span>Hari</span></div>
+          <div><b id="dHours">00</b><span>Jam</span></div>
+          <div><b id="dMins">00</b><span>Menit</span></div>
+          <div><b id="dSecs">00</b><span>Detik</span></div>
+        </div>
+      </div>
+
+      <div class="doily-envelope reveal-pop">
+        <div class="doily-card">
+          <div class="butterfly" style="font-size:18px; margin-bottom:6px;">🦋</div>
+          “Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”
+          <div class="ref">(QS. Ar-Rum: 21)</div>
+        </div>
+        <div class="envelope-pocket"></div>
+      </div>
+
+      <div class="strip">
+        <div class="strip-track">
+          <img src="foto-1.jpg" alt="Strip 1" />
+          <img src="foto-2.jpg" alt="Strip 2" />
+          <img src="foto-3.jpg" alt="Strip 3" />
+          <img src="foto-4.jpg" alt="Strip 4" />
+          <img src="foto-5.jpg" alt="Strip 5" />
+          <img src="foto-6.jpg" alt="Strip 6" />
+          <img src="foto-1.jpg" alt="Strip 1" />
+          <img src="foto-2.jpg" alt="Strip 2" />
+          <img src="foto-3.jpg" alt="Strip 3" />
+          <img src="foto-4.jpg" alt="Strip 4" />
+          <img src="foto-5.jpg" alt="Strip 5" />
+          <img src="foto-6.jpg" alt="Strip 6" />
+        </div>
+      </div>
+    </header>
+
+    <!-- COUPLE SECTION -->
+    <section id="sec-couple" class="bg-wine-damask">
+      <svg class="sticker sticker-tl" viewBox="0 0 120 120"><use href="#floralCorner"/></svg>
+      <svg class="sticker sticker-br" viewBox="0 0 120 120"><use href="#floralCorner"/></svg>
+
+      <div class="bismillah slide-up">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+      <p class="greet slide-up">Dengan memohon rahmat &amp; ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara pernikahan kami.</p>
+
+      <div class="person slide-left">
+        <div class="arch-frame">
+          <img src="imsol.jpg" alt="Imsol Laura" />
+        </div>
+        <h3 class="script">Imsol Laura</h3>
+        <p class="muted">Putri dari Bapak Rian Diyan &amp; Ibu Liana Wita</p>
+      </div>
+
+      <div class="amp script reveal-pop">&amp;</div>
+
+      <div class="person slide-right">
+        <div class="arch-frame">
+          <img src="sunjae.jpg" alt="Sunjae Liam" />
+        </div>
+        <h3 class="script">Sunjae Liam</h3>
+        <p class="muted">Putra dari Bapak Diar Leksmana &amp; Ibu Putri Ania</p>
+      </div>
+    </section>
+
+    <!-- EVENT SECTION -->
+    <section id="sec-event" class="bg-navy-velvet">
+      <svg class="sticker sticker-tr" viewBox="0 0 120 120"><use href="#floralCorner"/></svg>
+      <h2 class="title script slide-up">Save the Date</h2>
+      <p class="muted slide-up" style="text-align:center; letter-spacing:3px; font-size:12px;">FEBRUARI</p>
+      <div class="event-split reveal-pop">
+        <div><span class="script" style="font-size:28px; color:var(--gold);">Akad</span><br><small class="muted">09.00 WIB</small></div>
+        <div class="big-date serif">02<div style="font-size:12px; font-weight:400; color:var(--muted); margin-top:4px;">2027</div></div>
+        <div><span class="script" style="font-size:28px; color:var(--gold);">Resepsi</span><br><small class="muted">12.00 WIB</small></div>
+      </div>
+
+      <!-- Ilustrasi gedung vintage SVG -->
+      <svg class="slide-up" viewBox="0 0 360 110" style="width:100%; max-width:340px; display:block; margin:12px auto 22px; opacity:0.88;">
+        <g fill="none" stroke="#e2c28d" stroke-width="1.4">
+          <rect x="30" y="55" width="300" height="48"/>
+          <polygon points="180,14 235,44 125,44"/>
+          <rect x="125" y="44" width="110" height="59"/>
+          <rect x="166" y="72" width="28" height="31"/>
+          <rect x="60" y="68" width="22" height="22"/><rect x="92" y="68" width="22" height="22"/>
+          <rect x="246" y="68" width="22" height="22"/><rect x="278" y="68" width="22" height="22"/>
+          <line x1="10" y1="103" x2="350" y2="103"/>
+        </g>
+      </svg>
+
+      <div class="event-box slide-left">
+        <h3 class="script">Akad</h3>
+        <div class="event-day">Sabtu</div>
+        <div class="event-date">02 Februari 2027</div>
+        <div class="event-time">09.00 WIB</div>
+      </div>
+
+      <div class="event-box slide-right">
+        <h3 class="script">Resepsi</h3>
+        <div class="event-day">Sabtu</div>
+        <div class="event-date">02 Februari 2027</div>
+        <div class="event-time">12.00 WIB – Selesai</div>
+        <p style="font-size:13px; margin:10px 0 14px; color:var(--ivory);">Hotel Bintang 5 Bandung, Jalan Kolonel</p>
+        <a class="btn btn-outline" href="https://maps.google.com/?q=Jalan+Kolonel+Bandung" target="_blank" rel="noopener">Google Map</a>
+      </div>
+
+      <div class="dresscode reveal-pop">
+        <p style="font-size:11px; letter-spacing:2px; color:var(--gold);">DRESS CODE</p>
+        <p class="muted" style="margin-top:4px;">Navy, Dusty Wine &amp; Champagne</p>
+        <div class="swatches">
+          <span style="background:#142336;"></span>
+          <span style="background:#4d1927;"></span>
+          <span style="background:#e2c28d;"></span>
+          <span style="background:#fbf7f0;"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOVE STORY & GALLERY (6 FOTO SAJA) -->
+    <section id="sec-gallery" class="bg-wine-damask">
+      <svg class="sticker sticker-tl" viewBox="0 0 120 120"><use href="#floralCorner"/></svg>
+      <h2 class="title script slide-up">Our Story</h2>
+      <div class="story-card slide-left">
+        <h4 class="script">Awal Pertemuan</h4>
+        <p>Berawal dari pertemuan tak terduga di depan rumah—ternyata kami bertetangga, dan momen payung kuning menjadi awal cerita yang membekas.</p>
+      </div>
+      <div class="story-card slide-right">
+        <h4 class="script">Perjalanan Bersama</h4>
+        <p>Hari demi hari berlalu dengan obrolan ringan dan tawa kecil, hingga akhirnya kami sadar bahwa rasa suka itu tumbuh di hati yang sama.</p>
+      </div>
+      <div class="story-card slide-left">
+        <h4 class="script">Komitmen</h4>
+        <p>Kini kami memutuskan untuk saling menggenggam lebih erat, membangun rumah yang hangat, dan menjalani seumur hidup bersama dalam cinta dan doa.</p>
+      </div>
+
+      <h2 class="title script slide-up" style="margin-top:34px;">Gallery</h2>
+      <div class="gal">
+        <img class="full reveal-pop" src="foto-1.jpg" alt="Galeri 1" />
+        <img class="slide-left" src="foto-2.jpg" alt="Galeri 2" />
+        <img class="slide-right" src="foto-3.jpg" alt="Galeri 3" />
+        <img class="slide-left" src="foto-4.jpg" alt="Galeri 4" />
+        <img class="slide-right" src="foto-5.jpg" alt="Galeri 5" />
+        <img class="full reveal-pop" src="foto-6.jpg" alt="Galeri 6" />
+      </div>
+    </section>
+
+    <!-- WISHES & GIFT -->
+    <section id="sec-wishes" class="bg-navy-velvet">
+      <svg class="sticker sticker-br" viewBox="0 0 120 120"><use href="#floralCorner"/></svg>
+      <h2 class="title script slide-up">Wishes &amp; RSVP</h2>
+      <form id="wishForm" class="slide-up">
+        <input id="wName" type="text" placeholder="Nama Anda" required />
+        <select id="wStatus" required>
+          <option value="">Konfirmasi Kehadiran</option>
+          <option value="Bersedia Hadir">Bersedia Hadir</option>
+          <option value="Ragu-ragu">Ragu-ragu</option>
+          <option value="Tidak Hadir">Tidak Hadir</option>
+        </select>
+        <textarea id="wText" rows="3" placeholder="Ucapan &amp; doa..." required></textarea>
+        <button class="btn" type="submit">Kirim Konfirmasi</button>
+      </form>
+      <div class="wishes" id="wishList">
+        <div class="wish slide-up"><strong>Keluarga Besar</strong><span class="muted">Bersedia Hadir</span><p style="margin-top:4px;">Semoga sakinah, mawaddah, warahmah untuk Sunjae &amp; Imsol.</p></div>
+      </div>
+
+      <div class="gift reveal-pop">
+        <div style="font-size:32px; margin-bottom:6px;">🎁</div>
+        <h3 class="script" style="font-size:40px; color:var(--gold);">Wedding Gift</h3>
+        <p class="muted" style="margin:6px 0 14px;">Doa restu Anda merupakan karunia yang sangat berarti bagi kami.</p>
+        <button class="btn" id="giftBtn" type="button">Kirim Hadiah</button>
+        <div class="gift-detail" id="giftDetail">
+          <p><strong>BCA</strong> · 1234567890 (a.n. Sunjae &amp; Imsol)</p>
+          <button class="btn btn-outline copyBtn" data-copy="1234567890" type="button" style="margin:10px 0 14px;">Salin Rekening</button>
+          <p class="muted"><strong>Alamat Kado:</strong> Hotel Bintang 5 Bandung, Jalan Kolonel</p>
+          <div class="msg" id="giftMsg"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="brand-footer">
+      <div class="closing-card reveal-pop">
+        <div class="butterfly" style="font-size:20px; margin-bottom:6px;">🦋</div>
+        <p style="font-size:13px; color:var(--muted); line-height:1.6;">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.</p>
+        <h3 class="script">Sunjae &amp; Imsol</h3>
+      </div>
+      <img src="auvida-memory.jpg" alt="auvida MEMORY" style="width:112px; height:auto; display:block; margin:16px auto 0; border-radius:8px; opacity:0.92;" />
+    </footer>
+  </div>
+
+  <button class="music-btn" id="musicBtn" type="button">♪ Shower</button>
+  <nav class="nav">
+    <a href="#sec-cover">Cover</a>
+    <a href="#sec-couple">Couple</a>
+    <a href="#sec-event">Event</a>
+    <a href="#sec-gallery">Gallery</a>
+    <a href="#sec-wishes">Wishes</a>
+  </nav>
+
+  <script>
+    const hidePreloader = () => document.getElementById("preloader").classList.add("hide");
+    document.addEventListener("DOMContentLoaded", () => setTimeout(hidePreloader, 250));
+    setTimeout(hidePreloader, 1200);
+
+    const to = (new URLSearchParams(location.search).get("to") || "").trim();
+    if (to) {
+      document.getElementById("guestName").textContent = to;
+      document.getElementById("wName").value = to;
+    }
+
+    const target = new Date("2027-02-02T09:00:00+07:00").getTime();
+    const pad = (n) => String(Math.max(0, n)).padStart(2, "0");
+    const tick = () => {
+      const diff = target - Date.now();
+      dDays.textContent = pad(Math.floor(diff / 86400000));
+      dHours.textContent = pad(Math.floor((diff % 86400000) / 3600000));
+      dMins.textContent = pad(Math.floor((diff % 3600000) / 60000));
+      dSecs.textContent = pad(Math.floor((diff % 60000) / 1000));
+    };
+    tick();
+    setInterval(tick, 1000);
+
+    const audio = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    let playing = false;
+    const setMusic = async (play) => {
+      if (play) {
+        try { await audio.play(); } catch (_) {}
+        playing = true;
+        musicBtn.textContent = "❚❚ Shower";
+      } else {
+        audio.pause();
+        playing = false;
+        musicBtn.textContent = "♪ Shower";
+      }
+    };
+
+    const coverEl = document.getElementById("cover");
+    const envelopeBox = document.getElementById("envelopeBox");
+    const frameEl = document.querySelector(".frame");
+    const heroAnims = document.querySelectorAll("#sec-cover .slide-left, #sec-cover .slide-right, #sec-cover .slide-up, #sec-cover .reveal-pop");
+
+    const openInvitation = () => {
+      envelopeBox.classList.add("opening");
+      setTimeout(() => coverEl.classList.add("is-closing"), 360);
+      setTimeout(() => {
+        coverEl.classList.add("hide");
+        heroAnims.forEach((el, idx) => {
+          setTimeout(() => el.classList.add("in"), idx * 160);
+        });
+      }, 950);
+      setMusic(true);
+    };
+
+    document.getElementById("openBtn").addEventListener("click", openInvitation);
+    envelopeBox.addEventListener("click", openInvitation);
+    musicBtn.addEventListener("click", () => setMusic(!playing));
+
+    const slideEls = document.querySelectorAll("section .slide-left, section .slide-right, section .slide-up, section .reveal-pop, footer .reveal-pop");
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in");
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+      );
+      slideEls.forEach((el) => obs.observe(el));
+    } else {
+      slideEls.forEach((el) => el.classList.add("in"));
+    }
+
+    document.querySelectorAll(".nav a").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const targetId = link.getAttribute("href");
+        const targetEl = document.querySelector(targetId);
+        if (!targetEl) return;
+        e.preventDefault();
+        frameEl.classList.add("is-switching");
+        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        setTimeout(() => {
+          frameEl.classList.remove("is-switching");
+          targetEl.querySelectorAll(".slide-left, .slide-right, .slide-up, .reveal-pop").forEach((el) => {
+            el.classList.add("in");
+          });
+        }, 450);
+      });
+    });
+
+    document.getElementById("giftBtn").addEventListener("click", () => {
+      document.getElementById("giftDetail").classList.toggle("open");
+    });
+    document.querySelectorAll(".copyBtn").forEach((b) => {
+      b.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(b.dataset.copy); } catch (_) {}
+        giftMsg.textContent = "Rekening " + b.dataset.copy + " disalin.";
+      });
+    });
+
+    const RSVP_ENDPOINT = "";
+
+    wishForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = wName.value.trim();
+      const status = wStatus.value;
+      const text = wText.value.trim();
+
+      const div = document.createElement("div");
+      div.className = "wish slide-up in";
+      div.innerHTML = `<strong>${name}</strong><span class="muted">${status}</span><p style="margin-top:4px;">${text}</p>`;
+      wishList.prepend(div);
+
+      if (RSVP_ENDPOINT.startsWith("https://")) {
+        try {
+          await fetch(RSVP_ENDPOINT, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ name, status, message: text })
+          });
+        } catch (_) {}
+      }
+
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
